@@ -13,13 +13,13 @@
       <li><%= link_to "Routes", routes_path %></li>
       <li><%= link_to "Weather", weather_index_path %></li>
       <li><%= link_to "Crowd Index", crowds_path %></li>
-      <% if logged_in? %>
+      <% if user_signed_in? %>
         <li><%= link_to "My Trips", trips_path %></li>
       <% end %>
     </ul>
 
     <div class="nav-actions">
-      <% if logged_in? %>
+      <% if user_signed_in? %>
         <%= link_to alerts_path, class: "btn btn-outline btn-sm", title: "Notifications" do %>
           <span>🔔 Alerts</span>
           <% if unread_alerts_count > 0 %>
@@ -35,10 +35,10 @@
           <%= link_to "Admin", admin_root_path, class: "btn btn-accent btn-sm" %>
         <% end %>
 
-        <%= button_to "Log Out", logout_path, method: :delete, class: "btn btn-outline btn-sm", form_class: "d-inline" %>
+        <%= button_to "Log Out", destroy_user_session_path, method: :delete, class: "btn btn-outline btn-sm", form_class: "d-inline" %>
       <% else %>
-        <%= link_to "Log In", login_path, class: "btn btn-outline btn-sm" %>
-        <%= link_to "Sign Up", signup_path, class: "btn btn-primary btn-sm" %>
+        <%= link_to "Log In", new_user_session_path, class: "btn btn-outline btn-sm" %>
+        <%= link_to "Sign Up", new_user_registration_path, class: "btn btn-primary btn-sm" %>
       <% end %>
     </div>
   </div>

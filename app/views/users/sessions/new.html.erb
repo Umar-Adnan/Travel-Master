@@ -1,0 +1,44 @@
+<% content_for :title, "Log In - TravelMaster" %>
+
+<div class="container-sm" style="margin-top: 3rem;">
+  <div class="card" style="padding: 2rem;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <h1 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem;">Welcome Back</h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">Log in to access your planned trips and custom budgets</p>
+    </div>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <div class="form-group">
+        <%= f.label :email, "Email Address", class: "form-label" %>
+        <%= f.email_field :email, class: "form-control", placeholder: "you@example.com", required: true, autofocus: true, autocomplete: "email" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :password, "Password", class: "form-label" %>
+        <%= f.password_field :password, class: "form-control", placeholder: "••••••••", required: true, autocomplete: "current-password" %>
+      </div>
+
+      <% if devise_mapping.rememberable? %>
+        <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+          <%= f.check_box :remember_me %>
+          <%= f.label :remember_me, "Remember me for 2 weeks", style: "margin: 0; font-size: 0.9rem; color: var(--text-muted);" %>
+        </div>
+      <% end %>
+
+      <div style="margin-top: 1.5rem;">
+        <%= f.submit "Log In to TravelMaster", class: "btn btn-primary btn-lg", style: "width: 100%;" %>
+      </div>
+    <% end %>
+
+    <% if devise_mapping.omniauthable? %>
+      <div style="margin: 1.5rem 0; text-align: center; position: relative;">
+        <span style="background: var(--bg-card); padding: 0 0.75rem; color: var(--text-muted); font-size: 0.85rem;">or</span>
+      </div>
+      <%= button_to "Continue with Google", user_google_oauth2_omniauth_authorize_path, method: :post, data: { turbo: false }, class: "btn btn-outline btn-lg", style: "width: 100%;" %>
+    <% end %>
+
+    <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+      <%= render "users/shared/links" %>
+    </div>
+  </div>
+</div>

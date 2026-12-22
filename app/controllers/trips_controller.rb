@@ -1,15 +1,11 @@
 class TripsController < ApplicationController
-  # --- ADDED FOR POSTMAN VIDEO ---
-  skip_forgery_protection 
-  # -------------------------------
-
   before_action :authenticate_user!
   before_action :set_trip, only: [:show, :edit, :update, :destroy, :itinerary, :cost_breakdown, :auto_estimate, :print_view]
 
 
 
   def index
-    @trips = current_user.trips.order(start_date: :asc)
+    @trips = policy_scope(Trip).order(start_date: :asc)
     @upcoming_trips = @trips.upcoming
     @past_trips = @trips.past
     # @trips = []
@@ -32,12 +28,13 @@ class TripsController < ApplicationController
       number_of_travelers: 1,
       trip_type: "Personal"
     )
+    authorize @trip
     @destinations = Destination.available
   end
 
   def create
-    #debugger #Yahan degugger lagaya hai 
     @trip = current_user.trips.build(trip_params)
+    authorize @trip
 
     if @trip.save
       # Add selected destinations
@@ -141,7 +138,8 @@ class TripsController < ApplicationController
   private
 
   def set_trip
-    @trip = current_user.trips.find(params[:id])
+    @trip = Trip.find(params[:id])
+    authorize @trip
   end
 
   def trip_params

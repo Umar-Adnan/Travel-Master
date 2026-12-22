@@ -1,0 +1,27 @@
+<% content_for :title, "Resend Confirmation - TravelMaster" %>
+
+<div class="container-sm" style="margin-top: 3rem;">
+  <div class="card" style="padding: 2rem;">
+    <div style="text-align: center; margin-bottom: 1.5rem;">
+      <h1 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem;">Resend Confirmation Email</h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">Didn't receive your email verification link? Request a new one below.</p>
+    </div>
+
+    <%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post }) do |f| %>
+      <%= render "users/shared/error_messages", resource: resource %>
+
+      <div class="form-group">
+        <%= f.label :email, "Email Address", class: "form-label" %>
+        <%= f.email_field :email, class: "form-control", autofocus: true, autocomplete: "email", value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email), required: true %>
+      </div>
+
+      <div style="margin-top: 1.5rem;">
+        <%= f.submit "Resend Confirmation Instructions", class: "btn btn-primary btn-lg", style: "width: 100%;" %>
+      </div>
+    <% end %>
+
+    <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem;">
+      <%= render "users/shared/links" %>
+    </div>
+  </div>
+</div>

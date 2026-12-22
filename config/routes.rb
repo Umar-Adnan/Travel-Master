@@ -1,17 +1,21 @@
 Rails.application.routes.draw do
-  devise_for :users
+  devise_for :users, controllers: {
+    omniauth_callbacks: "users/omniauth_callbacks"
+  }
+
+  devise_scope :user do
+    get "login", to: "devise/sessions#new", as: :login
+    delete "logout", to: "devise/sessions#destroy", as: :logout
+    get "signup", to: "devise/registrations#new", as: :signup
+  end
+
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check
 
   # Root Landing Page
   root "home#index"
 
-  # Authentication
-  get "login", to: "sessions#new", as: :login
-  post "login", to: "sessions#create"
-  delete "logout", to: "sessions#destroy", as: :logout
-  get "signup", to: "registrations#new", as: :signup
-  post "signup", to: "registrations#create"
+  # Profile
   resource :profile, only: [:show, :edit, :update]
 
   # Destinations
